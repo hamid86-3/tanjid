@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Arafat Islam Tanjid | মো আরাফাত ইসলাম তানজিদ</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f7f6; text-align: center; }
+        
+        /* ব্যাকগ্রাউন্ড সেকশন */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('madrasa_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 20px;
+            position: relative;
+            min-height: 400px;
+        }
+
+        /* স্লোগান বা শ্লোগান স্টাইল */
+        .slogan-container { display: flex; justify-content: space-between; padding: 0 5%; font-weight: bold; font-size: 1.2em; }
+        .slogan-left, .slogan-right { max-width: 40%; line-height: 1.5; }
+
+        /* ল্যাংগুয়েজ বাটন */
+        .lang-switch { position: absolute; top: 20px; right: 20px; z-index: 1000; }
+        button { padding: 10px 20px; border: none; border-radius: 25px; cursor: pointer; background: #008000; color: white; font-weight: bold; }
+
+        /* প্রোফাইল পিকচার */
+        .profile-img {
+            width: 200px; height: 200px; border-radius: 50%; border: 6px solid #f42a41; 
+            margin-top: 20px; object-fit: cover; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .info-card {
+            background: white; max-width: 700px; margin: -50px auto 40px; 
+            padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .name { font-size: 2em; margin: 10px 0; color: #006a4e; }
+        .title { font-size: 1.2em; color: #555; margin-bottom: 25px; }
+
+        .btn {
+            display: block; padding: 15px; margin: 10px 0; text-decoration: none;
+            border-radius: 10px; color: white; font-weight: bold; transition: 0.3s;
+        }
+        .mail-btn { background-color: #333; }
+        .mail-btn:hover { background-color: #000; }
+    </style>
+</head>
+<body>
+
+<div class="lang-switch">
+    <button onclick="toggleLang()" id="langBtn">English</button>
+</div>
+
+<header>
+    <div class="slogan-container">
+        <div class="slogan-left">
+            নারায়ে তাকবির<br>আল্লাহু আকবর
+        </div>
+        <div class="slogan-right">
+            নারায়ে রিসালত ইয়া রাসূলুল্লাহ<br>(সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম)
+        </div>
+    </div>
+    
+    <img src="profile-img" alt="Arafat Islam" class="profile-img">
+    <h1 class="name" id="name" style="color: white;">মো আরাফাত ইসলাম তানজিদ</h1>
+    <p id="role" style="color: #e0e0e0;">অধ্যক্ষ, জামেয়া আহমদিয়া সুন্নিয়া আলিয়া মাদ্রাসা</p>
+</header>
+
+<div class="container">
+
+    <img src="profile-img.jpg" alt="Arafat Islam" class="profile-img">
+    <div class="info-card">
+        <h2 id="contactHead">যোগাযোগের তথ্য</h2>
+        <p id="address">ষোলশহর, চট্টগ্রাম, বাংলাদেশ।</p>
+        
+        <a href="mailto:arafattanjid44@gmail.com" class="btn mail-btn" id="emailBtn">ইমেইল পাঠান</a>
+    </div>
+</div>
+
+<script>
+    let currentLang = 'bn';
+    const content = {
+        bn: {
+            name: "মো আরাফাত ইসলাম তানজিদ",
+            role: "অধ্যক্ষ, জামেয়া আহমদিয়া সুন্নিয়া আলিয়া মাদ্রাসা, ষোলশহর, চট্টগ্রাম",
+            contactHead: "যোগাযোগের তথ্য",
+            address: "ষোলশহর, চট্টগ্রাম, বাংলাদেশ।",
+            emailBtn: "ইমেইল পাঠান",
+            btnText: "English"
+        },
+        en: {
+            name: "Md Arafat Islam Tanjid",
+            role: "Principal, Jamea Ahmadia Sunnia Alia Madrasah, Sholashahar, Chattogram",
+            contactHead: "Contact Information",
+            address: "Sholashahar, Chattogram, Bangladesh.",
+            emailBtn: "Send Email",
+            btnText: "বাংলা"
+        }
+    };
+
+    function toggleLang() {
+        currentLang = currentLang === 'bn' ? 'en' : 'bn';
+        document.getElementById('name').innerText = content[currentLang].name;
+        document.getElementById('role').innerText = content[currentLang].role;
+        document.getElementById('contactHead').innerText = content[currentLang].contactHead;
+        document.getElementById('address').innerText = content[currentLang].address;
+        document.getElementById('emailBtn').innerText = content[currentLang].emailBtn;
+        document.getElementById('langBtn').innerText = content[currentLang].btnText;
+    }
+</script>
+
+</body>
+</html>
